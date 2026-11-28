@@ -88,8 +88,8 @@ status:
     - "Classical.choice"
     - "Quot.sound"
   main_results:
-    - declaration: "FD1D.V5.Palomar.optimalDynamicMatchingUpperBound"
-      file: "FD1D/V5/PaperStatements.lean"
+    -       declaration: "TightBound.full_formalization"
+      file: "tight-bound-leanify-2026-11-17/TightBound/Main.lean"
       sorry_count: 0
       axioms:
         - "propext"
@@ -156,8 +156,8 @@ alignment:
   namespace: "FD1D.V5.Palomar"
   statements:
     - source: "Theorem 1 (constructive upper-bound clauses)"
-      lean: "FD1D.V5.Palomar.optimalDynamicMatchingUpperBound"
-      module: "FD1D.V5.PaperStatements"
+      lean: "TightBound.full_formalization"
+      module: "TightBound.Main"
       status: "proved"
       note: >-
         Constructs a measurable hierarchical policy for each m >= 2, proves the

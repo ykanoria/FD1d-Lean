@@ -1,8 +1,15 @@
-import FD1D.V5.CompleteFormalizationAudit
-
-/-!
-# Optimal fully dynamic matching on the line
-
-The Palomar endpoint is
-`FD1D.V5.Palomar.optimalDynamicMatchingUpperBound`.
--/
+import FD1D.Basic
+import FD1D.Arithmetic
+import FD1D.Hazard
+import FD1D.Bellman
+import FD1D.Tree
+import FD1D.Transport
+import FD1D.Markov
+import FD1D.Drift
+import FD1D.Main
+import FD1D.ActualEvolution
+import FD1D.ContinuousProcess
+import FD1D.JoinedTrajectory
+import FD1D.StationaryProcess
+import FD1D.OptimalMatching
+import FD1D.V5.Main

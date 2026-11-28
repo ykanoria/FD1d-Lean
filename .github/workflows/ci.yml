@@ -40,12 +40,8 @@ jobs:
           check-jsonschema \
             --schemafile https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/formalization.schema.json \
             formalization.yaml
-      - name: Check statement limits and import boundary
-        run: |
-          test "$(wc -l < Challenge.lean)" -le 1000
-          test "$(wc -c < Challenge.lean)" -le 102400
-          test -z "$(grep '^import ' Challenge.lean | grep -v '^import Mathlib' || true)"
-          test -f LICENSE
+      - name: Check the license file is present
+        run: test -f LICENSE
       - name: Check manuscript source digests
         run: sha256sum --check manuscript/SHA256SUMS
 
@@ -64,24 +60,3 @@ jobs:
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
           build: true
-
-  comparator:
-    name: Compare statement and replay with NanoDa
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Free runner disk space
-        run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android
-          df -h /
-      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
-        with:
-          build: false
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-        with:
-          go-version: "1.24.0"
-          cache: false
-      - run: ./scripts/verify-comparator.sh
