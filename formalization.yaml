@@ -88,7 +88,7 @@ status:
     - "Classical.choice"
     - "Quot.sound"
   main_results:
-    -       declaration: "TightBound.full_formalization"
+    - declaration: "TightBound.full_formalization"
       file: "tight-bound-leanify-2026-11-17/TightBound/Main.lean"
       sorry_count: 0
       axioms:
